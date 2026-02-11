@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AvançaTech — Unidade Móvel</title>
+
+  <!-- Tailwind (Play CDN for quick integration) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom utilities and overrides */
+    :root{
+      --glass: rgba(255,255,255,0.06);
+      --card-glow: rgba(39, 130, 246, 0.18);
+    }
+
+    /* Background gradient mixing dark-blue / white / black subtly */
+    body{
+      background: linear-gradient(180deg, #061022 0%, #071428 30%, #ffffff 55%, #000000 100%);
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* Floating cards effect */
+    .float-card{
+      transform: translateY(0);
+      transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.45);
+      will-change: transform;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.03);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    }
+    .float-card:hover{
+      transform: translateY(-14px) scale(1.02);
+      box-shadow: 0 30px 50px rgba(2,6,23,0.6), 0 0 30px var(--card-glow);
+    }
+
+    /* subtle neon shine on primary action */
+    .btn-tech {
+      background: linear-gradient(90deg,#0b63ff,#32a7ff);
+      box-shadow: 0 6px 18px rgba(10,114,255,0.18), inset 0 -2px 10px rgba(0,0,0,0.08);
+      transition: box-shadow .22s, transform .12s;
+    }
+    .btn-tech:hover{ box-shadow: 0 10px 28px rgba(10,114,255,0.24), 0 0 40px rgba(50,167,255,0.08); transform: translateY(-2px); }
+
+    /* header menu alignment */
+    header nav ul { gap: 18px; }
+
+    /* vehicle hero */
+    .vehicle-wrap{ height: 48vh; min-height: 280px; position:relative; overflow:visible; }
+
+    /* horizontally center the slider area on page 2 */
+    .carousel-container{ max-width: 920px; margin-left:auto; margin-right:auto; }
+
+    /* responsive tweaks */
+    @media (max-width:640px){
+      .vehicle-wrap{ height: 44vh; }
+      header { padding: 12px; }
+    }
+  </style>
+
+  <!-- Import map for ESM libraries (swiper) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "swiper": "https://esm.sh/swiper@10.1.0?bundle"
+    }
+  }
+  </script>
+</head>
+<body class="text-slate-50">
+
+  <!-- Header -->
+  <header class="w-full px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <!-- Left space for brand or compact title (kept minimal per mobile guideline) -->
+      <div class="text-sm font-medium text-slate-100">AvançaTech — Unidade Móvel</div>
+    </div>
+
+    <nav class="flex items-center">
+      <!-- Prefeitura logo (Wikimedia Commons public crest) -->
+      <div class="flex items-center gap-3 mr-6">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Coat_of_arms_of_S%C3%A3o_Paulo.svg/64px-Coat_of_arms_of_S%C3%A3o_Paulo.svg.png" alt="Prefeitura de São Paulo" class="h-9 w-9 object-contain">
+      </div>
+
+      <ul class="hidden sm:flex items-center text-sm">
+        <li><a href="#home" class="px-3 py-2 hover:underline">Home</a></li>
+        <li><a href="#portfolio" class="px-3 py-2 hover:underline">Portfólio</a></li>
+        <li><a href="#contact" class="px-3 py-2 hover:underline">Fale Conosco</a></li>
+        <li><a href="#about" class="px-3 py-2 hover:underline">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="px-4 sm:px-8 pb-12">
+    <!-- Page 1: Home (O Veículo) -->
+    <section id="home" class="mb-12">
+      <div class="vehicle-wrap rounded-2xl overflow-visible flex items-end justify-center">
+        <!-- Large hero vehicle image -->
+        <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=2100&auto=format&fit=crop&ixlib=rb-4.0.3&s=1c2e0e7b5b9c3a3b6d3a8b7d2c4f8e12" alt="Unidade móvel AvançaTech" class="absolute inset-0 w-full h-full object-cover rounded-2xl opacity-80">
+
+        <!-- Overlay panel with highlight and floating cards -->
+        <div class="relative container mx-auto px-4 py-8 max-w-7xl">
+          <div class="bg-gradient-to-tr from-transparent via-black/20 to-transparent rounded-xl p-6 shadow-lg">
+            <h1 class="text-3xl sm:text-4xl font-semibold mb-2">O Veículo — AvançaTech</h1>
+            <p class="text-slate-200/80 max-w-2xl mb-6">Unidade móvel com equipamentos de ponta levando formação em tecnologia para jovens das periferias.</p>
+
+            <!-- 7 floating cards -->
+            <div class="mt-2 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4">
+              <!-- Card template repeated -->
+              <div class="float-card rounded-xl p-3 flex flex-col items-center text-center">
+                <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2df0d4d5ef6b3a8a4b2f5f9f6f7e3d67" alt="Java" class="h-12 w-12 object-cover rounded-md mb-3">
+                <div class="text-xs font-semibold">Desenvolvimento Back-end (Java)</div>
+              </div>
+
+              <div class="float-card rounded-xl p-3 flex flex-col items-center text-center">
+                <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1c9b5a0e7e2b5a301e8a4d6b7c4e2f9b" alt=".NET" class="h-12 w-12 object-cover rounded-md mb-3">
+                <div class="text-xs font-semibold">Desenvolvimento Back-end (.NET)</div>
+              </div>
+
+              <div class="float-card rounded-xl p-3 flex flex-col items-center text-center">
+                <img src="https://images.unsplash.com/photo-1526378722079-8a5db2c6a8f2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7a6c4d5c1e2f3b4a5c6d7e8f9a0b1c2d" alt="PHP" class="h-12 w-12 object-cover rounded-md mb-3">
+                <div class="text-xs font-semibold">Desenvolvimento Back-end (PHP)</div>
+              </div>
+
+              <div class="float-card rounded-xl p-3 flex flex-col items-center text-center">
+                <img src="https://images.unsplash.com/photo-1554774853-aa7b1fb1f4d8?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3f9b7c6e2d1a4b5c6d7e8f9a0b1c2d3e" alt="React" class="h-12 w-12 object-cover rounded-md mb-3">
+                <div class="text-xs font-semibold">Front-end (React)</div>
+              </div>
+
+              <div class="float-card rounded-xl p-3 flex flex-col items-center text-center">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d" alt="Games" class="h-12 w-12 object-cover rounded-md mb-3">
+                <div class="text-xs font-semibold">Jogos Digitais</div>
+              </div>
+
+              <div class="float-card rounded-xl p-3 flex flex-col items-center text-center">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d" alt="RA" class="h-12 w-12 object-cover rounded-md mb-3">
+                <div class="text-xs font-semibold">Realidade Aumentada</div>
+              </div>
+
+              <div class="float-card rounded-xl p-3 flex flex-col items-center text-center">
+                <img src="https://images.unsplash.com/photo-1526378722079-8a5db2c6a8f2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7a6c4d5c1e2f3b4a5c6d7e8f9a0b1c2d" alt="Inovação" class="h-12 w-12 object-cover rounded-md mb-3">
+                <div class="text-xs font-semibold">Inovação Tecnológica</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 2: Portfólio de Cursos -->
+    <section id="portfolio" class="mb-12">
+      <div class="carousel-container py-6">
+        <div class="rounded-xl overflow-hidden shadow-xl bg-black/30 p-4">
+          <div class="swiper mySwiper rounded-lg">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><img class="w-full h-56 object-cover rounded-md" src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=8b7d6c5f4a3e2b1c0d9e8f7a6b5c4d3e" alt="programming"></div>
+              <div class="swiper-slide"><img class="w-full h-56 object-cover rounded-md" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a2b3c4d5e6f7g8h9i0j" alt="backend"></div>
+              <div class="swiper-slide"><img class="w-full h-56 object-cover rounded-md" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=3c2b1a0f9e8d7c6b5a4f" alt="games"></div>
+              <div class="swiper-slide"><img class="w-full h-56 object-cover rounded-md" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=7d6c5b4a3e2f1b0c9d8e" alt="augmented reality"></div>
+              <div class="swiper-slide"><img class="w-full h-56 object-cover rounded-md" src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=5e4d3c2b1a0f9e8d7c6b" alt="tech team"></div>
+            </div>
+            <!-- pagination & arrows -->
+            <div class="swiper-button-next text-white"></div>
+            <div class="swiper-button-prev text-white"></div>
+            <div class="swiper-pagination mt-4"></div>
+          </div>
+        </div>
+
+        <div class="mt-6 bg-gradient-to-r from-black/40 via-transparent to-black/30 rounded-lg p-6">
+          <h2 class="text-2xl font-semibold mb-3">O Futuro da Tecnologia</h2>
+          <p class="text-slate-200/85 leading-relaxed">O AvançaTech capacita jovens por meio de cursos práticos e projetos reais. Nossa unidade móvel leva infraestrutura e mentoria para comunidades, formando profissionais preparados para demandas de Back-end, Games e Realidade Aumentada, conectando talentos locais a oportunidades tecnológicas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 3: Fale Conosco -->
+    <section id="contact" class="mb-12">
+      <div class="max-w-3xl mx-auto bg-black/30 rounded-xl p-6 shadow-lg">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-semibold">Fale Conosco</h3>
+          <div class="text-sm font-medium text-sky-300">(11) 95964-8642</div>
+        </div>
+
+        <form id="contactForm" class="grid grid-cols-1 gap-4">
+          <input required name="name" placeholder="Nome" class="rounded-md p-3 bg-white/6 border border-white/5 text-slate-50 focus:outline-none" />
+          <input required type="email" name="email" placeholder="E-mail" class="rounded-md p-3 bg-white/6 border border-white/5 text-slate-50 focus:outline-none" />
+          <input required name="whatsapp" placeholder="WhatsApp" class="rounded-md p-3 bg-white/6 border border-white/5 text-slate-50 focus:outline-none" />
+
+          <div class="flex justify-end">
+            <button type="submit" class="btn-tech text-white px-6 py-3 rounded-md text-sm shadow-sm">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Page 4: Sobre o Projeto -->
+    <section id="about" class="mb-12">
+      <div class="max-w-4xl mx-auto bg-black/25 rounded-xl p-6">
+        <h3 class="text-2xl font-semibold mb-3">Sobre o Projeto</h3>
+        <p class="text-slate-200/90 leading-relaxed">
+          A missão da AvançaTech é aproximar tecnologia de ponta das periferias por meio de uma unidade móvel equipada com estações de desenvolvimento, realidade aumentada e oficinas de jogos. Trabalhamos com parceiros públicos e privados para oferecer formação prática, estágios e encaminhamento ao mercado, promovendo equidade tecnológica e fomentando novos talentos.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-6 text-center text-sm text-slate-300/75">
+    © AvançaTech — Unidade Móvel - dev. washington
+  </footer>
+
+  <!-- App script: initializes swiper & form behavior -->
+  <script type="module">
+    import Swiper from "swiper";
+    import "https://esm.sh/swiper@10.1.0/swiper-bundle.css";
+
+    // init swiper
+    const swiper = new Swiper('.mySwiper', {
+      loop: true,
+      centeredSlides: true,
+      slidesPerView: 1,
+      spaceBetween: 16,
+      autoplay: { delay: 3500, disableOnInteraction: false },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+      breakpoints: {
+        640: { slidesPerView: 1 },
+        900: { slidesPerView: 1.3 }
+      }
+    });
+
+    // simple contact form handler (no backend) — show a lightweight success toast
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = 'Enviar';
+        // lightweight inline confirmation
+        const note = document.createElement('div');
+        note.className = 'mt-3 text-sm text-green-300';
+        note.textContent = 'Mensagem preparada para envio (demo). Entraremos em contato.';
+        form.appendChild(note);
+        setTimeout(()=> note.remove(), 5000);
+        form.reset();
+      }, 900);
+    });
+
+    // Smooth navigation anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>
